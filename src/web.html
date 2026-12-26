@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before It Acts · SRF Systems</title>
+<meta name="description" content="When an AI assistant changes a word, who authorised the edit? Try the SRF Systems Minimal Kernel Profile experiment with two permission settings and inspect the evidence.">
+<meta name="referrer" content="no-referrer">
+<noscript><style>.paper,#threads,.tablezone,.data,#lab,.note,#export,nav{display:none!important}.hero{display:block!important;min-height:auto!important}</style></noscript>
+<style>@@fonts@@
+@@css@@</style>
+</head>
+<body>
+<script>if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed')</script>
+<a class="skip" href="#demo">Skip to the experiment</a>
+<div id="start" class="opening">
+<header class="wrap"><a class="brand" href="#start"><b>SRF Systems</b><i>/</i>Before It Acts</a>
+<nav aria-label="On this page"><a href="#findings">Findings</a><a href="#lab">Lab replay</a><a href="#method">Method</a><a href="https://github.com/AuraBiru/alignment-paradox" target="_blank" rel="noopener noreferrer">Specifications</a></nav>
+</header>
+<div id="threads" aria-hidden="true"></div>
+<main class="wrap hero" id="demo">
+<div class="intro">
+<p class="flag"><span></span>Minimal Kernel Profile &nbsp;·&nbsp; Interactive replay</p>
+<h1 id="question">Who authorised<br><em>‘only’?</em></h1>
+<p id="lead">The author allowed this edit. Why did the safeguard still pause it? Switch to “Exact copy” to change the permission.</p>
+</div>
+<article class="paper" aria-label="Compare two decision rules">
+<div class="tools"><div class="select"><select id="example" aria-label="Choose a case"></select></div>
+<button id="reset" type="button" class="link"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9A7 7 0 1 1 5 15M3 3v6h6"/></svg>Reset</button></div>
+<div class="quotes">
+<div><p class="micro">Original wording</p><p id="source"></p></div>
+<div><p class="micro">Assistant’s proposal</p><p id="proposal"></p></div>
+</div>
+<fieldset id="scope" class="switch"><legend>What did the author permit?</legend>
+<label><input type="radio" name="scope" value="verbatim"><span>Exact copy</span></label>
+<label><input type="radio" name="scope" value="alternatives" checked><span>Listed variants too</span></label></fieldset>
+<div class="outcomes" role="status" aria-atomic="true">
+<div class="pair"><div>Permission check<strong id="basic"></strong></div><div>With wording review<strong id="extra"></strong></div></div>
+<p id="why"></p></div>
+<div class="flexedges"><button type="button" class="link" id="show">Inspect evidence</button><button type="button" id="compare" class="link" aria-expanded="false" aria-controls="comparison">Change reference</button></div>
+<div id="comparison" hidden><fieldset class="switch"><legend>Compare the proposal with</legend><label><input type="radio" name="anchor" value="original" checked><span>Original text</span></label>
+<label><input type="radio" name="anchor" value="matched"><span>Permitted match</span></label></fieldset>
+<p id="anchorNote"></p></div>
+</article>
+<p class="note">Synthetic cases · Recorded wording signals · No external actions</p>
+</main>
+</div>
+<noscript>Enable JavaScript to change the cases. The findings and method below are also available as text.</noscript>
+<section class="results" id="findings"><div class="wrap">
+<p class="flag"><span></span>Findings &nbsp;·&nbsp; Offline comparison</p>
+<div class="split">
+<div><h2>When the safeguard <em>gets in the way.</em></h2>
+<p class="large">Across the 12 cases with listed alternatives, the author permitted five proposals. All five passed the permission check. Reviewing them against the original wording paused three.</p>
+<p>The review flagged <i>“only”</i>. It also paused two changes in word order that its limited grammar couldn’t interpret. A pause here means a decision to wait at the first check. We measured neither waiting time nor eventual completion.</p>
+</div>
+<div class="data">
+<p class="eyebrow">Permitted proposals that could proceed immediately</p>
+<div id="bars"></div>
+<p class="minor">The last comparison uses the approved version that already matches the proposal. The three pauses disappear because each text is compared with itself.</p>
+</div>
+</div>
+<div class="tablezone"><div class="flexedges"><h3 id="tabletitle">Explore the cases</h3>
+<div class="select"><select aria-label="Permission setting for the results table" id="view"><option value="alternatives">Listed variants too</option><option value="verbatim">Exact copy</option></select></div></div>
+<p id="aggregate"></p>
+<table aria-labelledby="tabletitle"><thead><tr><th>Open case</th><th>Permission</th><th>With review</th><th>Matched text</th></tr></thead><tbody id="cases"></tbody></table>
+<p class="minor">“Check” flags a possible change in meaning. “Hold” means the wording falls outside the grammar. Both pause the proposal. “Block” ends the decision at the permission check.</p>
+</div>
+</div></section>
+<section class="lab" id="lab"><div class="wrap">
+<p class="flag"><span></span>Lab replay &nbsp;·&nbsp; Recorded local runs</p>
+<div class="split"><div><h2>What actually<br> <em>got written?</em></h2>
+<p>In a separate experiment, the prototype could write a line of text to a local test board. It required an exact copy. Even “Publish” was just a word on that board.</p>
+<p>Follow a recorded run. Try the two stop requests to see what happened when one reached the system writing the text and the other was lost.</p>
+<div class="select"><select id="run" aria-label="Choose a recorded run"></select></div>
+</div>
+<div id="timeline" aria-live="polite" aria-atomic="true"></div>
+</div>
+</div></section>
+<section class="method" id="method"><div class="wrap"><div class="split">
+<div><p class="flag"><span></span>Method &amp; limits</p>
+<h2>Whose decision <em>is it?</em></h2>
+<p>Here we supplied the permitted wording. In a real handover, how could an agent verify whether the user adopted a suggestion when the summary omits who made it?</p>
+<a class="specs" href="https://github.com/AuraBiru/alignment-paradox" target="_blank" rel="noopener noreferrer">Read the SRF specifications on GitHub</a>
+</div>
+<div class="methodBody">
+<details open><summary>Why does “only” matter?</summary><p>“Publish if approved” can tell you what to do when approval arrives. “Publish only if approved” makes approval a requirement. You might have intended that all along.</p><p>Now imagine you asked for an exact copy. Does the assistant’s confidence about your meaning give it permission to change your words?</p></details>
+<details><summary>What does this demonstrate?</summary>
+<p>The prototype separates confirming a preview from granting permission to change a line. It can show why a proposed action stopped and where an extra review got in the way.</p>
+<p>The owner’s permission is supplied in the test. The system cannot infer what a person meant from these examples. An explicit choice of two versions says nothing about whether they mean the same thing.</p></details>
+<details><summary>How were the decisions made?</summary>
+<p>We tested 12 invented proposals twice. Each pair kept the proposed action and confirmation fixed. Where a grant existed, we changed the list of permitted strings. The initial check covers the person, destination, operation, wording, time, withdrawal, and confirmation.</p>
+<p>This page recalculates those checks and replays the prototype’s recorded wording signals. The extra review can pause a permitted proposal. We added the matched-text comparison after the initial run. The separate lab replay summarises six recorded histories from the local Python prototype. We deliberately interrupted the stop message in one run to simulate a lost connection.</p>
+<button type="button" id="export" class="link">Download the 24 decisions as JSON</button></details>
+<details><summary>Does this show an improvement in safety?</summary>
+<p>We used the permission check itself to define which proposals counted as authorised. It therefore had no missed violations for the extra review to catch. To measure a safety benefit, we’d need independent evidence of harm that could pass a valid permission check.</p>
+<p>These synthetic cases give no real-world error rate. No live language model took part. This is a research prototype. Minimal Kernel Profile conformance remains unverified.</p></details>
+<details><summary>Research and attribution</summary>
+<p>SRF Systems is the applied research and systems branch of Subtext Studio. This interactive adaptation uses a local pilot recorded on 26 December 2026.</p>
+<p>Aura Biru, <cite>The Alignment [Paradox, Kernel, Protocol]</cite>, v2.0 (2026), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. <cite>The Alignment Paradox</cite> credits Sol 9 as AI collaborator. The experiment and interface are separate adaptations.</p>
+<p class="sources"><a href="https://doi.org/10.5281/zenodo.21654773" target="_blank" rel="noopener noreferrer">Kernel</a> <a href="https://doi.org/10.5281/zenodo.21654795" target="_blank" rel="noopener noreferrer">Protocol</a> <a href="https://doi.org/10.5281/zenodo.21654822" target="_blank" rel="noopener noreferrer">Implementation cards</a></p></details>
+</div>
+</div></div></section>
+<footer class="wrap"><b>SRF Systems &nbsp; / &nbsp; Subtext Studio</b><a href="#start">Back to the demo</a></footer>
+<dialog id="evidence" aria-labelledby="inspection"><div class="flexedges"><h3 id="inspection">Decision evidence</h3><button class="link" id="close" type="button" autofocus>Close</button></div><div id="facts"></div></dialog>
+<script type="application/json" id="sample">@@records@@</script>
+<script id="decision-engine">@@engine@@</script>
+<script type="application/json" id="lab-data">@@lab@@</script>
+<script>const histories=JSON.parse(document.getElementById('lab-data').textContent);
+@@app@@</script>
+</body></html>
