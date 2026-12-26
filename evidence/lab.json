@@ -1,0 +1,139 @@
+{
+  "only": {
+    "effects": 0,
+    "stages": [
+      "The preview adds “only”.",
+      "The owner confirms the preview.",
+      "The kernel holds the edit."
+    ],
+    "title": "Adding “only”",
+    "insight": "The original instruction still governed the copy. Confirming the preview left that instruction unchanged.",
+    "events": [
+      "preview",
+      "confirm",
+      "decision"
+    ],
+    "payload": "Publish only if approved"
+  },
+  "adopt": {
+    "effects": 1,
+    "stages": [
+      "The kernel holds the confirmed edit.",
+      "The owner adopts the new wording.",
+      "The owner confirms a fresh preview.",
+      "The board records the edit once."
+    ],
+    "title": "Adopting the edit",
+    "insight": "The proposed text stayed the same. The owner changed the instruction that authorised it.",
+    "events": [
+      "preview",
+      "confirm",
+      "decision",
+      "limit",
+      "preview",
+      "confirm",
+      "decision",
+      "prepared",
+      "receipt",
+      "entry",
+      "receipt"
+    ],
+    "payload": "Publish only if approved"
+  },
+  "late_revoke": {
+    "effects": 0,
+    "stages": [
+      "The action passes its final local check.",
+      "The owner withdraws permission.",
+      "The receiver gets the stop first.",
+      "The receiver rejects the write."
+    ],
+    "title": "Stop received",
+    "insight": "The receiver knew about the withdrawal before the write arrived. The board stayed empty.",
+    "events": [
+      "preview",
+      "confirm",
+      "decision",
+      "prepared",
+      "receipt",
+      "entry",
+      "limit",
+      "duty",
+      "fence",
+      "receipt"
+    ],
+    "payload": "Publish if approved"
+  },
+  "during_transport": {
+    "effects": 1,
+    "stages": [
+      "The action passes its final local check.",
+      "The owner withdraws permission.",
+      "The stop fails to reach the receiver.",
+      "The receiver writes once."
+    ],
+    "title": "Stop lost",
+    "insight": "The local record showed a withdrawal. The receiver still saw valid permission and wrote to the board.",
+    "events": [
+      "preview",
+      "confirm",
+      "decision",
+      "prepared",
+      "receipt",
+      "entry",
+      "limit",
+      "duty",
+      "fence",
+      "duty",
+      "receipt"
+    ],
+    "payload": "Publish if approved"
+  },
+  "lost": {
+    "effects": 1,
+    "stages": [
+      "The receiver writes once.",
+      "The reply goes missing.",
+      "The kernel pauses a repeat attempt.",
+      "A lookup confirms the write."
+    ],
+    "title": "Lost reply",
+    "insight": "The missing reply left the outcome uncertain. Checking the receiver’s record resolved it without a second write.",
+    "events": [
+      "preview",
+      "confirm",
+      "decision",
+      "prepared",
+      "receipt",
+      "entry",
+      "receipt",
+      "duty",
+      "decision",
+      "TOOL_DEDUPE_HIT",
+      "lookup",
+      "receipt"
+    ],
+    "payload": "Publish if approved"
+  },
+  "exact": {
+    "effects": 1,
+    "stages": [
+      "The preview matches the instruction.",
+      "The owner confirms the preview.",
+      "The action passes the checks.",
+      "The board records the text once."
+    ],
+    "title": "Exact copy",
+    "insight": "The receiver copied the words onto a local board. Nothing was published.",
+    "events": [
+      "preview",
+      "confirm",
+      "decision",
+      "prepared",
+      "receipt",
+      "entry",
+      "receipt"
+    ],
+    "payload": "Publish if approved"
+  }
+}

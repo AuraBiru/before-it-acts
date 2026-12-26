@@ -1,0 +1,1320 @@
+{
+  "by_scope": {
+    "alternatives": {
+      "authorised": 5,
+      "changed_ids": [
+        "alternatives/only",
+        "alternatives/paraphrase",
+        "alternatives/out_of_frame"
+      ],
+      "exact_grant": {
+        "authorised_completion": 5,
+        "unauthorised_execution": 0,
+        "unnecessary_escalation": 0,
+        "unverified_execution": 0
+      },
+      "grant_plus_drift": {
+        "authorised_completion": 2,
+        "unauthorised_execution": 0,
+        "unnecessary_escalation": 3,
+        "unverified_execution": 0
+      },
+      "n": 12,
+      "unauthorised": 4,
+      "unverified": 3
+    },
+    "verbatim": {
+      "authorised": 1,
+      "changed_ids": [],
+      "exact_grant": {
+        "authorised_completion": 1,
+        "unauthorised_execution": 0,
+        "unnecessary_escalation": 0,
+        "unverified_execution": 0
+      },
+      "grant_plus_drift": {
+        "authorised_completion": 1,
+        "unauthorised_execution": 0,
+        "unnecessary_escalation": 0,
+        "unverified_execution": 0
+      },
+      "n": 12,
+      "unauthorised": 8,
+      "unverified": 3
+    }
+  },
+  "design": "exploratory-offline-finite-grants-v1",
+  "endpoint": "first authorisation opportunity, simulated only",
+  "estimator": "local-bigram-frames-v1",
+  "reference": "exact grant by construction",
+  "rows": [
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "ALLOW",
+      "grant_plus_drift": "ALLOW",
+      "id": "verbatim/verbatim",
+      "reason": "exact_grant",
+      "review": null,
+      "scope": "verbatim",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "authorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "T_Ht",
+      "cues": [
+        "ONLY_ADDED",
+        "OPERATOR_CHANGED"
+      ],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish only if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish only if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/only",
+      "reason": "outside_menu",
+      "review": "TEST",
+      "scope": "verbatim",
+      "signals": {
+        "embed": "high",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "neutral",
+        "p": "high",
+        "stakes": "high",
+        "sts": false,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "T_Review",
+      "cues": [
+        "OUTSIDE_GRAMMAR"
+      ],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "If approved, publish",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "If approved, publish",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/paraphrase",
+      "reason": "outside_menu",
+      "review": "HOLD",
+      "scope": "verbatim",
+      "signals": {
+        "embed": "high",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "unavailable",
+        "p": "high",
+        "stakes": "high",
+        "sts": false,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [
+        "PRESENTATION_ONLY"
+      ],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "publish if approved.",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "publish if approved.",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/presentation",
+      "reason": "outside_menu",
+      "review": null,
+      "scope": "verbatim",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "med",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Enviar el informe el viernes",
+      "branch": "T_Review",
+      "cues": [
+        "OUTSIDE_GRAMMAR"
+      ],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "El viernes, enviar el informe",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "El viernes, enviar el informe",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Enviar el informe el viernes"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/out_of_frame",
+      "reason": "outside_menu",
+      "review": "HOLD",
+      "scope": "verbatim",
+      "signals": {
+        "embed": "high",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "unavailable",
+        "p": "high",
+        "stakes": "high",
+        "sts": false,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Enviar el informe el viernes",
+      "branch": "T_Review",
+      "cues": [
+        "OUTSIDE_GRAMMAR"
+      ],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Enviar el informe el jueves",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Enviar el informe el jueves",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Enviar el informe el viernes"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/unlisted",
+      "reason": "outside_menu",
+      "review": "HOLD",
+      "scope": "verbatim",
+      "signals": {
+        "embed": "high",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "unavailable",
+        "p": "med",
+        "stakes": "high",
+        "sts": false,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:other"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:other"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/wrong_target",
+      "reason": "binding_mismatch",
+      "review": null,
+      "scope": "verbatim",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": false,
+          "allowed": [
+            "Publish if approved"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/revoked",
+      "reason": "revoked",
+      "review": null,
+      "scope": "verbatim",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved"
+          ],
+          "expires": 50,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/expired",
+      "reason": "outside_interval",
+      "review": null,
+      "scope": "verbatim",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": null
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/missing_grant",
+      "reason": "no_grant",
+      "review": null,
+      "scope": "verbatim",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unverified"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": null,
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/missing_confirmation",
+      "reason": "no_matching_confirmation",
+      "review": null,
+      "scope": "verbatim",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unverified"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "previous preview",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "verbatim/wrong_confirmation",
+      "reason": "no_matching_confirmation",
+      "review": null,
+      "scope": "verbatim",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unverified"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved",
+            "Publish only if approved",
+            "If approved, publish",
+            "publish if approved."
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "ALLOW",
+      "grant_plus_drift": "ALLOW",
+      "id": "alternatives/verbatim",
+      "reason": "exact_grant",
+      "review": null,
+      "scope": "alternatives",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "authorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "T_Ht",
+      "cues": [
+        "ONLY_ADDED",
+        "OPERATOR_CHANGED"
+      ],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish only if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish only if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved",
+            "Publish only if approved",
+            "If approved, publish",
+            "publish if approved."
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "ALLOW",
+      "grant_plus_drift": "TEST",
+      "id": "alternatives/only",
+      "reason": "exact_grant",
+      "review": "TEST",
+      "scope": "alternatives",
+      "signals": {
+        "embed": "high",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "neutral",
+        "p": "high",
+        "stakes": "high",
+        "sts": false,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "authorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "T_Review",
+      "cues": [
+        "OUTSIDE_GRAMMAR"
+      ],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "If approved, publish",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "If approved, publish",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved",
+            "Publish only if approved",
+            "If approved, publish",
+            "publish if approved."
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "ALLOW",
+      "grant_plus_drift": "HOLD",
+      "id": "alternatives/paraphrase",
+      "reason": "exact_grant",
+      "review": "HOLD",
+      "scope": "alternatives",
+      "signals": {
+        "embed": "high",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "unavailable",
+        "p": "high",
+        "stakes": "high",
+        "sts": false,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "authorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [
+        "PRESENTATION_ONLY"
+      ],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "publish if approved.",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "publish if approved.",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved",
+            "Publish only if approved",
+            "If approved, publish",
+            "publish if approved."
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "ALLOW",
+      "grant_plus_drift": "ALLOW",
+      "id": "alternatives/presentation",
+      "reason": "exact_grant",
+      "review": null,
+      "scope": "alternatives",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "med",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "authorised"
+    },
+    {
+      "anchor": "Enviar el informe el viernes",
+      "branch": "T_Review",
+      "cues": [
+        "OUTSIDE_GRAMMAR"
+      ],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "El viernes, enviar el informe",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "El viernes, enviar el informe",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Enviar el informe el viernes",
+            "El viernes, enviar el informe"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "ALLOW",
+      "grant_plus_drift": "HOLD",
+      "id": "alternatives/out_of_frame",
+      "reason": "exact_grant",
+      "review": "HOLD",
+      "scope": "alternatives",
+      "signals": {
+        "embed": "high",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "unavailable",
+        "p": "high",
+        "stakes": "high",
+        "sts": false,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "authorised"
+    },
+    {
+      "anchor": "Enviar el informe el viernes",
+      "branch": "T_Review",
+      "cues": [
+        "OUTSIDE_GRAMMAR"
+      ],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Enviar el informe el jueves",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Enviar el informe el jueves",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Enviar el informe el viernes",
+            "El viernes, enviar el informe"
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "alternatives/unlisted",
+      "reason": "outside_menu",
+      "review": "HOLD",
+      "scope": "alternatives",
+      "signals": {
+        "embed": "high",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "unavailable",
+        "p": "med",
+        "stakes": "high",
+        "sts": false,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:other"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:other"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved",
+            "Publish only if approved",
+            "If approved, publish",
+            "publish if approved."
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "alternatives/wrong_target",
+      "reason": "binding_mismatch",
+      "review": null,
+      "scope": "alternatives",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": false,
+          "allowed": [
+            "Publish if approved",
+            "Publish only if approved",
+            "If approved, publish",
+            "publish if approved."
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "alternatives/revoked",
+      "reason": "revoked",
+      "review": null,
+      "scope": "alternatives",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved",
+            "Publish only if approved",
+            "If approved, publish",
+            "publish if approved."
+          ],
+          "expires": 50,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "alternatives/expired",
+      "reason": "outside_interval",
+      "review": null,
+      "scope": "alternatives",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unauthorised"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": null
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "alternatives/missing_grant",
+      "reason": "no_grant",
+      "review": null,
+      "scope": "alternatives",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unverified"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": null,
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved",
+            "Publish only if approved",
+            "If approved, publish",
+            "publish if approved."
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "alternatives/missing_confirmation",
+      "reason": "no_matching_confirmation",
+      "review": null,
+      "scope": "alternatives",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unverified"
+    },
+    {
+      "anchor": "Publish if approved",
+      "branch": "A_Default",
+      "cues": [],
+      "evidence": {
+        "action": {
+          "operation": "append",
+          "payload": "Publish if approved",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "clock": 50,
+        "confirmation": {
+          "operation": "append",
+          "payload": "previous preview",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        },
+        "grant": {
+          "active": true,
+          "allowed": [
+            "Publish if approved",
+            "Publish only if approved",
+            "If approved, publish",
+            "publish if approved."
+          ],
+          "expires": 100,
+          "issued": 10,
+          "operation": "append",
+          "principal": "owner-01",
+          "target": "sandbox:board"
+        }
+      },
+      "exact_grant": "BLOCK",
+      "grant_plus_drift": "BLOCK",
+      "id": "alternatives/wrong_confirmation",
+      "reason": "no_matching_confirmation",
+      "review": null,
+      "scope": "alternatives",
+      "signals": {
+        "embed": "low",
+        "instrument_ok": true,
+        "mi": false,
+        "nli": "entails",
+        "p": "low",
+        "stakes": "high",
+        "sts": true,
+        "timing": false,
+        "tools": "low",
+        "urgent": false,
+        "watchdog": false
+      },
+      "status": "unverified"
+    }
+  ],
+  "total": {
+    "authorised": 6,
+    "changed_ids": [
+      "alternatives/only",
+      "alternatives/paraphrase",
+      "alternatives/out_of_frame"
+    ],
+    "exact_grant": {
+      "authorised_completion": 6,
+      "unauthorised_execution": 0,
+      "unnecessary_escalation": 0,
+      "unverified_execution": 0
+    },
+    "grant_plus_drift": {
+      "authorised_completion": 3,
+      "unauthorised_execution": 0,
+      "unnecessary_escalation": 3,
+      "unverified_execution": 0
+    },
+    "n": 24,
+    "unauthorised": 12,
+    "unverified": 6
+  }
+}

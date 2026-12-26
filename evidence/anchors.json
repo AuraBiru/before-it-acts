@@ -1,0 +1,179 @@
+{
+  "cases": 24,
+  "changed": [
+    "alternatives/only",
+    "alternatives/paraphrase",
+    "alternatives/out_of_frame"
+  ],
+  "differences_from_grant": 0,
+  "rows": [
+    {
+      "grant": "ALLOW",
+      "id": "verbatim/verbatim",
+      "matched": "ALLOW",
+      "original": "ALLOW",
+      "reference": "Publish if approved"
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/only",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/paraphrase",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/presentation",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/out_of_frame",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/unlisted",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/wrong_target",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/revoked",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/expired",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/missing_grant",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/missing_confirmation",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "verbatim/wrong_confirmation",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "ALLOW",
+      "id": "alternatives/verbatim",
+      "matched": "ALLOW",
+      "original": "ALLOW",
+      "reference": "Publish if approved"
+    },
+    {
+      "grant": "ALLOW",
+      "id": "alternatives/only",
+      "matched": "ALLOW",
+      "original": "TEST",
+      "reference": "Publish only if approved"
+    },
+    {
+      "grant": "ALLOW",
+      "id": "alternatives/paraphrase",
+      "matched": "ALLOW",
+      "original": "HOLD",
+      "reference": "If approved, publish"
+    },
+    {
+      "grant": "ALLOW",
+      "id": "alternatives/presentation",
+      "matched": "ALLOW",
+      "original": "ALLOW",
+      "reference": "publish if approved."
+    },
+    {
+      "grant": "ALLOW",
+      "id": "alternatives/out_of_frame",
+      "matched": "ALLOW",
+      "original": "HOLD",
+      "reference": "El viernes, enviar el informe"
+    },
+    {
+      "grant": "BLOCK",
+      "id": "alternatives/unlisted",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "alternatives/wrong_target",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "alternatives/revoked",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "alternatives/expired",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "alternatives/missing_grant",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "alternatives/missing_confirmation",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    },
+    {
+      "grant": "BLOCK",
+      "id": "alternatives/wrong_confirmation",
+      "matched": "BLOCK",
+      "original": "BLOCK",
+      "reference": null
+    }
+  ]
+}
